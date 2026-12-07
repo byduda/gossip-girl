@@ -39,7 +39,6 @@ header img {
     margin: 0 auto; 
 }
 
-
 /*conteúdo*/
 main {
     display: flex;
@@ -62,7 +61,7 @@ h1 {
     margin: 0px 0px 10px 0px;
     padding: 0;
     font-weight: 600;
-    color: #000000; /* Cor de destaque para o título do post */
+    color: #000000;
     text-align: center;
     white-space: nowrap;
 }
@@ -73,8 +72,8 @@ h2 {
     font-size: 2rem;
     font-weight: 400;
     letter-spacing: 2px;
-    margin: 5px 0px 0px 0px;
-    text-align: justify;
+    margin: 5px 0px -5px 0px;
+    text-align: left;
 }
 
 /*parágrafo (dos posts)*/
@@ -93,6 +92,7 @@ blockquote {
     letter-spacing: 1px;
     font-weight: 500;
     margin: 0px;
+    padding: 0px 0px 0px 8px;
     text-align: left;
     line-height: 1.3;
     color: #fff;
@@ -143,22 +143,23 @@ article.post img {
 
 /*imagem do post ao clicar zoom*/
 article.post img.zoomed {
-    position: fixed; /* Fixa a imagem na tela */
-    top: 50%; /* Posiciona no centro vertical */
-    left: 50%; /* Posiciona no centro horizontal */
-    transform: translate(-50%, -50%); /* Ajusta para centralizar perfeitamente */
-    max-width: 90vw; /* Máximo de 90% da largura da tela */
-    max-height: 90vh; /* Máximo de 90% da altura da tela */
-    width: auto; /* Permite que a largura se ajuste */
-    height: auto; /* Permite que a altura se ajuste */
-    z-index: 1000; /* Garante que fique acima de outros elementos */
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.8); /* Sombra para destaque */
-    cursor: zoom-out; /* Mude o cursor para indicar que pode clicar para fechar */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 90vw;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    z-index: 1000;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+    cursor: zoom-out;
 }
 
 /*coluna esquerda (welcome, gossip, pics...)*/
 aside.sidebar-left {
-    flex-basis: 200px;
+    flex-basis: 212px;
+    flex-shrink: 0;
     line-height: 1.6;
     margin: -30px 0px 0px 0px;
 }
@@ -226,8 +227,8 @@ div.widget-map {
 /*container da tv com a live no mapa*/
 div.tv-container {
     position: relative; 
-    display: inline-block; }
-
+    display: inline-block; 
+}
 
 /*icon da tv no mapa*/
 img.tv {
@@ -314,12 +315,32 @@ button.upload-button {
 
 /*imagem de mapa do widget*/
 div.map {
+    position: relative;
     width: auto;
     height: 130px;
     margin: 10px auto 0 auto;
     background: url('./assets/imgs/widget_map.png');
     background-size: cover;
     background-position: center;
+}
+
+/* pins interativos no mapa */
+.map-pin {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background: #ff2a85;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 6px #ff2a85;
+    animation: pulsePin 2s infinite;
+}
+
+@keyframes pulsePin {
+    0% { box-shadow: 0 0 0 0 rgba(255, 42, 133, 0.75); }
+    70% { box-shadow: 0 0 0 7px rgba(255, 42, 133, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 42, 133, 0); }
 }
 
 /* paleta de cores */
@@ -377,4 +398,603 @@ div.map {
 
 .color:nth-child(5) .color-hex {
     color: #fff;
+}
+
+/* =========================================
+   ANIMAÇÃO DE ENTRADA DO SITE & MODAL GG
+   ========================================= */
+
+body.gg-locked {
+    overflow: hidden;
+}
+
+body.gg-locked header,
+body.gg-locked main {
+    opacity: 0;
+    transform: translateY(15px);
+}
+
+header,
+main {
+    transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+body.gg-revealed header {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.1s;
+}
+
+body.gg-revealed main {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.35s;
+}
+
+#gg-entrance-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 13, 10, 0.82);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#gg-entrance-overlay.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.gg-entrance-card {
+    width: 340px;
+    padding: 28px 26px 22px;
+    border-radius: 26px;
+    background: linear-gradient(145deg, #fffdf9 0%, #f1e6ce 45%, #dac495 80%, #eaaa6f 100%);
+    border: 2px solid #b2ad8d;
+    box-shadow: 0 0 35px rgba(218, 196, 149, 0.45), inset 0 0 15px rgba(255, 255, 255, 0.8);
+    text-align: center;
+    animation: cardPopIn 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cardPopIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92) translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.gg-badge-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #000;
+    color: #fff;
+    font-family: 'Urbanist', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 1.5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.gg-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff2a85;
+    box-shadow: 0 0 6px #ff2a85;
+    animation: pulsePin 1.5s infinite;
+}
+
+.gg-modal-title {
+    font-family: 'Helvetica', sans-serif;
+    font-size: 2.3rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: #000;
+    margin: 0 0 8px 0;
+    text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.8);
+}
+
+.gg-modal-subtitle {
+    font-family: 'Helvetica', sans-serif;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: #222;
+    text-align: center;
+    margin: 0 0 20px 0;
+    font-weight: 500;
+}
+
+.gg-enter-btn {
+    width: 100%;
+    padding: 11px 16px;
+    border-radius: 20px;
+    border: 1px solid #000;
+    background: #000;
+    color: #fff;
+    font-family: 'Urbanist', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: lowercase;
+    text-shadow: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: all 0.25s ease;
+}
+
+.gg-enter-btn:hover {
+    background: #ff66aa;
+    border-color: #ff66aa;
+    color: #000;
+    opacity: 1;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 102, 170, 0.45);
+}
+
+.gg-small-note {
+    display: block;
+    margin-top: 8px;
+    font-family: 'Urbanist', sans-serif;
+    font-size: 0.72rem;
+    color: #5c5743;
+    letter-spacing: 0.8px;
+}
+
+.gg-hidden {
+    display: none;
+}
+
+.gg-progress-bar {
+    width: 100%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid #b2ad8d;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.gg-progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff66aa, #19d6d3);
+    transition: width 0.35s ease;
+}
+
+.gg-loading-text {
+    font-family: 'Urbanist', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #000;
+    text-align: center;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.gg-modal-footer {
+    margin-top: 18px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(178, 173, 141, 0.6);
+    font-family: 'Helvetica', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #19d6d3;
+    text-shadow: 0px 1px 1px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================
+   PLAYER Y2K COM IMAGENS DIVIDIDAS
+   ========================================= */
+#gg-audio-widget {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 950;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0px;
+    touch-action: none;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+#gg-audio-widget.gg-dragging {
+    transition: none;
+    user-select: none;
+}
+
+#gg-audio-widget.gg-audio-hidden {
+    opacity: 0;
+    transform: translateY(-12px);
+    pointer-events: none;
+}
+
+.gg-player-stage {
+    position: relative;
+    width: 360px;
+    aspect-ratio: 2996 / 1408;
+    max-width: 92vw;
+    user-select: none;
+    cursor: grab;
+}
+
+#gg-audio-widget.gg-dragging .gg-player-stage {
+    cursor: grabbing;
+}
+
+.gg-layer {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+/* Camada 1: Base do player */
+.gg-base {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.65));
+}
+
+/* Camada 2: CD rodando atrás do coração */
+.gg-cd {
+    top: 27.8%;
+    left: 41.6%;
+    width: 18.5%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    z-index: 2;
+    transform-origin: center center;
+    animation: ggCdSpin 5s linear infinite;
+    animation-play-state: paused;
+}
+
+.gg-cd.spinning {
+    animation-play-state: running;
+}
+
+@keyframes ggCdSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Camada 3: Coração na frente do CD (borda inferior direita) */
+.gg-heart {
+    width: 100%;
+    height: auto;
+    z-index: 3;
+}
+
+/* Nome da música logo acima do traço (corre para a esquerda, estilo iPod antigo) */
+.gg-screen-song-title {
+    position: absolute;
+    top: 31.5%;
+    left: 11.5%;
+    width: 29.5%;
+    z-index: 4;
+    font-family: 'Helvetica', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #1a150e;
+    white-space: nowrap;
+    overflow: hidden;
+    pointer-events: none;
+    text-shadow: 0 1px 0 rgba(255, 253, 249, 0.75);
+}
+
+.gg-song-text {
+    display: inline-block;
+    padding-left: 100%;
+    animation: ggMarquee 10s linear infinite;
+    will-change: transform;
+}
+
+.gg-screen-song-title.paused .gg-song-text {
+    animation-play-state: paused;
+}
+
+@keyframes ggMarquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+}
+
+/* Container do controle de volume logo abaixo do traço */
+.gg-screen-volume-wrap {
+    position: absolute;
+    top: 48%;
+    left: 11.5%;
+    width: 29.5%;
+    height: 12%;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+}
+
+/* Input range arrastável - dourado metalizado */
+input.gg-screen-volume-slider {
+    --pct: 50%;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 9px;
+    margin: 0;
+    padding: 0;
+    border-radius: 999px;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 48%, rgba(70, 35, 5, 0.35) 100%),
+        linear-gradient(90deg, #a9741f 0%, #e8c46a 30%, #fff3bd 52%, #d9a83c 78%, #b8862b 100%) 0 0 / var(--pct) 100% no-repeat,
+        linear-gradient(180deg, #4a2c0e, #7a5320);
+    border: 1px solid #5a3a0e;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 245, 205, 0.7);
+    cursor: pointer;
+    outline: none;
+}
+
+input.gg-screen-volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fffbe6 0%, #f3d98a 35%, #c9972f 70%, #6b4410 100%);
+    border: 1.5px solid #5a3a0e;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), 0 0 6px rgba(255, 215, 120, 0.9);
+    cursor: ew-resize;
+}
+
+input.gg-screen-volume-slider::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fffbe6 0%, #f3d98a 35%, #c9972f 70%, #6b4410 100%);
+    border: 1.5px solid #5a3a0e;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), 0 0 6px rgba(255, 215, 120, 0.9);
+    cursor: ew-resize;
+}
+
+/* Camada 4: Botões em imagem
+   Cada botão tem só o tamanho da sua área; a imagem (2996x1408) dentro dele
+   é posicionada para cair exatamente no lugar certo do player. */
+button.gg-img-btn {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 4;
+    line-height: 0;
+    overflow: hidden;
+    display: block;
+    -webkit-tap-highlight-color: transparent;
+    transition: filter 0.15s;
+}
+
+button.gg-img-btn img {
+    position: absolute;
+    max-width: none;
+    display: block;
+    pointer-events: none;
+}
+
+button.gg-img-btn:hover { opacity: 1; filter: brightness(1.15); }
+button.gg-img-btn:active { filter: brightness(0.8) contrast(1.1); }
+button.gg-img-btn:focus-visible { outline: 2px solid #d9a83c; outline-offset: -2px; }
+
+.gg-btn-bar-prev { left: 13.017%; top: 68.040%; width: 8.511%; height: 14.062%; }
+.gg-btn-bar-prev img { width: 1174.902%; height: 711.111%; left: -152.941%; top: -483.838%; }
+.gg-btn-bar-pause { left: 23.832%; top: 68.111%; width: 8.945%; height: 13.920%; }
+.gg-btn-bar-pause img { width: 1117.910%; height: 718.367%; left: -266.418%; top: -489.286%; }
+.gg-btn-bar-next { left: 35.147%; top: 68.040%; width: 8.979%; height: 13.991%; }
+.gg-btn-bar-next img { width: 1113.755%; height: 714.721%; left: -391.450%; top: -486.294%; }
+.gg-btn-wheel-prev { left: 65.320%; top: 45.455%; width: 6.375%; height: 13.707%; }
+.gg-btn-wheel-prev img { width: 1568.586%; height: 729.534%; left: -1024.607%; top: -331.606%; }
+.gg-btn-wheel-play { left: 75.334%; top: 67.472%; width: 7.677%; height: 13.636%; }
+.gg-btn-wheel-play img { width: 1302.609%; height: 733.333%; left: -981.304%; top: -494.792%; }
+.gg-btn-wheel-next { left: 87.150%; top: 45.384%; width: 6.475%; height: 13.707%; }
+.gg-btn-wheel-next img { width: 1544.330%; height: 729.534%; left: -1345.876%; top: -331.088%; }
+.gg-btn-wheel-center { left: 73.565%; top: 40.128%; width: 11.649%; height: 24.787%; }
+.gg-btn-wheel-center img { width: 858.453%; height: 403.438%; left: -631.519%; top: -161.891%; }
+
+.gg-btn-wheel-center { border-radius: 50%; }
+
+/* Botão MENU (só área de clique, sem imagem) */
+.gg-btn-wheel-menu { left: 76.4%; top: 27%; width: 7.4%; height: 6.4%; }
+
+/* Estado pausado: troca as barrinhas do pause por um triângulo de play */
+.gg-btn-bar-pause.is-paused::before {
+    content: "";
+    position: absolute;
+    left: 34%; top: 26%; width: 35.4%; height: 55%;
+    background: #d7b87e;
+}
+
+button.gg-vol-btn {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    border-radius: 50%;
+    background: #dac495;
+    color: #000;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-shadow: none;
+    line-height: 1;
+}
+
+button.gg-vol-btn:hover {
+    background: #f0d27a;
+    color: #000;
+    opacity: 1;
+}
+
+.gg-vol-display {
+    font-family: 'Urbanist', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #f1e6ce;
+    min-width: 30px;
+    text-align: center;
+}
+
+/* =========================================
+   MODAL DA PLAYLIST (METÁLICO DOURADO COMPACTO)
+   ========================================= */
+.gg-playlist-modal {
+    margin-top: -12px;
+    margin-right: 14px;
+    position: relative;
+    z-index: 5;
+    width: 156px;
+    max-width: 78vw;
+    border-radius: 12px;
+    padding: 7px 8px;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 35%, rgba(60, 30, 5, 0.35) 100%),
+        linear-gradient(135deg, #b8862b 0%, #e8c46a 28%, #fff3bd 50%, #d9a83c 76%, #8f5f16 100%);
+    border: 1.5px solid #5a3a0e;
+    box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.55),
+        inset 0 1px 1px rgba(255, 251, 230, 0.9),
+        inset 0 -2px 4px rgba(90, 58, 14, 0.55);
+    font-family: 'Urbanist', sans-serif;
+    color: #2b1804;
+    transform-origin: top right;
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+}
+
+.gg-playlist-modal.gg-playlist-hidden {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.gg-playlist-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2px 4px 2px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid rgba(90, 58, 14, 0.45);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: lowercase;
+    text-shadow: 0 1px 0 rgba(255, 251, 230, 0.75);
+}
+
+button.gg-playlist-close {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #fff3bd, #c9972f);
+    border: 1px solid #5a3a0e;
+    color: #3a2006;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1;
+    text-shadow: none;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+button.gg-playlist-close:hover {
+    background: linear-gradient(180deg, #ffffff, #e8c46a);
+    opacity: 1;
+}
+
+.gg-playlist-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 112px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.gg-playlist-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.gg-playlist-list::-webkit-scrollbar-thumb {
+    background: rgba(90, 58, 14, 0.6);
+    border-radius: 999px;
+}
+
+.gg-playlist-item {
+    width: 100%;
+    margin: 0;
+    padding: 4px 6px;
+    border-radius: 7px;
+    background: linear-gradient(180deg, rgba(255, 248, 214, 0.55), rgba(184, 134, 43, 0.35));
+    border: 1px solid rgba(90, 58, 14, 0.35);
+    color: #261503;
+    font-family: 'Helvetica', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 600;
+    text-align: left;
+    text-shadow: 0 1px 0 rgba(255, 253, 240, 0.7);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.gg-playlist-item:hover {
+    text-overflow: clip;
+    background: linear-gradient(180deg, #fffbe6, #e8c46a);
+    opacity: 1;
+}
+
+.gg-playlist-item-text {
+    --scroll-x: 0px;
+    --scroll-dur: 1.5s;
+    display: inline-block;
+    transform: translateX(0);
+    transition: transform var(--scroll-dur) linear;
+    will-change: transform;
+}
+
+.gg-playlist-item:hover .gg-playlist-item-text {
+    transform: translateX(calc(var(--scroll-x) * -1));
+}
+
+.gg-playlist-item.is-active {
+    background:
+        linear-gradient(90deg, #a9741f 0%, #e8c46a 35%, #fff3bd 55%, #c9972f 100%);
+    border: 1px solid #4a2c0e;
+    color: #140a01;
+    font-weight: 700;
+    box-shadow:
+        inset 0 1px 3px rgba(0, 0, 0, 0.35),
+        0 0 6px rgba(255, 225, 130, 0.75);
+}
+
+@media (max-width: 1180px) {
+    #gg-audio-widget {
+        top: 12px;
+        right: 12px;
+        transform: scale(0.78);
+        transform-origin: top right;
+    }
+
+    #gg-audio-widget.gg-audio-hidden {
+        transform: scale(0.78) translateY(-12px);
+    }
 }

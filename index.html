@@ -19,7 +19,7 @@
     
     <head><!-- head parte que não será exibida na página -->
       <meta charset="UTF-8"> <!-- exibe todos os assentos, pontuações e carácteres especiais -->
-      <meta http-equiv="X-UA-Compatible" content="=IE-Edge"> <!-- utilize a versão mais recente do Edge -->
+      <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- utilize a versão mais recente do Edge -->
       <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- exibe a página nas escalas dos dispositivos abertos (desktop ou mobile) -->    
       <link href="./style.css" rel="stylesheet"/> <!-- utiliza a linguagem de estilização CSS para a página -->
       <!-- título da página -->
@@ -27,86 +27,190 @@
     </head>
 
     <body>
+        <!-- MODAL DE ENTRADA GOSSIP GIRL -->
+        <div id="gg-entrance-overlay">
+            <div class="gg-entrance-card">
+                <div class="gg-badge-live">
+                    <span class="gg-dot"></span> LIVE FROM MANHATTAN • HABBO RPG
+                </div>
+
+                <h1 class="gg-modal-title">gossip girl</h1>
+                <p class="gg-modal-subtitle">
+                    You've been spotted trying to access the exclusive 411 of the Upper East Side.
+                </p>
+
+                <div id="gg-action-area">
+                    <button type="button" id="gg-enter-btn" class="gg-enter-btn">
+                        click here to enter the blog
+                    </button>
+                    <span class="gg-small-note">restricted to elite members only</span>
+                </div>
+
+                <!-- Barra de loading que aparece após o clique -->
+                <div id="gg-loading-area" class="gg-hidden">
+                    <div class="gg-progress-bar">
+                        <div id="gg-progress-fill" class="gg-progress-fill"></div>
+                    </div>
+                    <p id="gg-loading-text" class="gg-loading-text">connecting to UES server...</p>
+                </div>
+
+                <div class="gg-modal-footer">xo xo GOSSIP GIRL</div>
+            </div>
+        </div>
+
+        <!-- PLAYER Y2K COM IMAGENS DIVIDIDAS (ESTÉTICA GOSSIP GIRL) -->
+        <div id="gg-audio-widget" class="gg-audio-hidden" title="Controles de som da Upper East Side">
+            <div class="gg-player-stage">
+                <!-- 1. Base do player -->
+                <img src="./assets/player/player.png" alt="Gossip Girl Theme Player" class="gg-layer gg-base">
+
+                <!-- 2. CD rodando atrás do coração -->
+                <img src="./assets/player/cd.png" alt="CD" id="gg-cd-disc" class="gg-layer gg-cd">
+
+                <!-- 3. Coração fixo na frente do CD -->
+                <img src="./assets/player/heart.png" alt="" aria-hidden="true" class="gg-layer gg-heart">
+
+                <!-- Nome da música acima do traço -->
+                <div id="gg-song-title" class="gg-screen-song-title"><span class="gg-song-text">Gossip Girl Theme</span></div>
+
+                <!-- Controlador de volume arrastável abaixo do traço -->
+                <div class="gg-screen-volume-wrap" title="Arraste para controlar o volume">
+                    <input type="range" id="gg-volume-slider" class="gg-screen-volume-slider" min="0" max="100" value="50" aria-label="Volume da música">
+                </div>
+
+                <!-- 4. Botões da barra inferior -->
+                <button type="button" id="gg-bar-prev" class="gg-img-btn gg-btn-bar-prev" title="Música anterior">
+                    <img src="./assets/player/bigbutton-return.png" alt="Música anterior">
+                </button>
+
+                <button type="button" id="gg-play-pause" class="gg-img-btn gg-btn-bar-pause" title="Pausar / Tocar">
+                    <img src="./assets/player/button-pause.png" alt="Pausar / Tocar">
+                </button>
+
+                <button type="button" id="gg-bar-next" class="gg-img-btn gg-btn-bar-next" title="Próxima música">
+                    <img src="./assets/player/bigbutton-next.png" alt="Próxima música">
+                </button>
+
+                <!-- 5. Botões da Click Wheel -->
+                <button type="button" id="gg-wheel-menu" class="gg-img-btn gg-btn-wheel-menu" title="Abrir playlist" aria-label="Menu"></button>
+
+                <button type="button" id="gg-wheel-prev" class="gg-img-btn gg-btn-wheel-prev" title="Música anterior">
+                    <img src="./assets/player/button-return.png" alt="Música anterior">
+                </button>
+
+                <button type="button" id="gg-wheel-next" class="gg-img-btn gg-btn-wheel-next" title="Próxima música">
+                    <img src="./assets/player/button-next.png" alt="Próxima música">
+                </button>
+
+                <button type="button" id="gg-wheel-play" class="gg-img-btn gg-btn-wheel-play" title="Tocar / Pausar">
+                    <img src="./assets/player/button-playstop.png" alt="Tocar / Pausar">
+                </button>
+
+                <button type="button" id="gg-wheel-center" class="gg-img-btn gg-btn-wheel-center" title="Tocar / Pausar">
+                    <img src="./assets/player/bigbutton-playstop.png" alt="Tocar / Pausar">
+                </button>
+
+            </div>
+
+            <!-- MODAL DA PLAYLIST AO CLICAR EM MENU -->
+            <div id="gg-playlist-modal" class="gg-playlist-modal gg-playlist-hidden" role="dialog" aria-label="Playlist do player">
+                <div class="gg-playlist-header">
+                    <span>playlist</span>
+                    <button type="button" id="gg-playlist-close" class="gg-playlist-close" title="Fechar playlist" aria-label="Fechar playlist">×</button>
+                </div>
+                <ul id="gg-playlist-list" class="gg-playlist-list"></ul>
+            </div>
+        </div>
+
+        <!-- ÁUDIOS LOCAIS -->
+        <audio id="gg-audio-intro" preload="auto" src="./assets/audios/gg intro.mp3"></audio>
+        <audio id="gg-audio-theme" preload="auto" loop src="./assets/audios/gg theme.mp3"></audio>
+
         <header>
             <img src="./assets/imgs/header_gossipgirl.png" alt="Gossip Girl">
         </header>
 
-            <main>
-                <aside class="sidebar-left">
-                    <h2 style = 'color: #33aaff; margin: 0px 0px -5px 0px;'>welcome</h2>
-                        <blockquote>to Gossip Girl!
-                            <br>The Site ABOUT the Upper East Side,
-                            <br>FOR the Upper East
-                            <br>Side and BY the 
-                            <br>Upper East Side!
-                        
-                    <h2 style = 'color: #D97366'>gossip</h2>
-                        <blockquote>The latest "411"<br>on all the it people.
-                     <h2 style = 'color: #f0fab3;'>pics</h2>
-                        <blockquote>See what the fashionistas of the UES are wearing.
-                            <br><a href="#">CURRENT PHOTO</a>
-                            <br><a href="#">GALLERY</a>
-                     <h2 style = 'color: #ff66aa'>parties</h2>
-                        <blockquote>Your invitation was probably lost in the mail. <a style = "margin-left: 0px" href="#">CLICK HERE</a> to see what you missed.
-                        
-                    <h2  style = 'color: #a4c658'>links</h2>
-                </aside>
+        <main>
+            <aside class="sidebar-left">
+                <h2 style="color: #33aaff; margin: 0px 0px -5px 0px;">welcome</h2>
+                <blockquote>to Gossip Girl!
+                    <br>The Site ABOUT the Upper East Side,
+                    <br>FOR the Upper East
+                    <br>Side and BY the 
+                    <br>Upper East Side!
+                </blockquote>
+            
+                <h2 style="color: #D97366">gossip</h2>
+                <blockquote>The latest "411"<br>on all the it people.</blockquote>
+            
+                <h2 style="color: #f0fab3;">pics</h2>
+                <blockquote>See what the fashionistas of the UES are wearing.
+                    <br><a href="#">CURRENT PHOTO</a>
+                    <br><a href="#">GALLERY</a>
+                </blockquote>
+            
+                <h2 style="color: #ff66aa">parties</h2>
+                <blockquote>Your invitation was probably lost in the mail. <a style="margin-left: 0px" href="#">CLICK HERE</a> to see what you missed.</blockquote>
+            
+                <h2 style="color: #a4c658">links</h2>
+            </aside>
 
-                <section class="main-post">
-                    <article class="post">
-                        <h1 style="margin-left:-11px;">Spotted: Serena van der Woodsen</h1>
-                        <img src="./assets/imgs/Spotted_Serena_van_der_Woodsen.png"> 
-                        <p>Gossip Girl here, your one and only source into the scandalous lives of Manhattan’s elite.</p>
-                        <q>xo xo GOSSIP GIRL</q>
-                    </article>
+            <section class="main-post">
+                <article class="post">
+                    <h1 style="margin-left:-11px;">Spotted: Serena van der Woodsen</h1>
+                    <img src="./assets/imgs/Spotted_Serena_van_der_Woodsen.png"> 
+                    <p>Gossip Girl here, your one and only source into the scandalous lives of Manhattan’s elite.</p>
+                    <q>xo xo GOSSIP GIRL</q>
+                </article>
 
-                    <article class="post">
-                        <h1>Illegaly Blonde</h1>
-                        <img src="./assets/imgs/Illegaly_Blonde.jpg">
-                        <p>Whoa! Looks like Lily's in some serious trouble with the law. Could mommy van der Woodsen be trading in her exquisite Chanel suits for less than fashionable prison suits? I hope not. Orange really isn't her color...</p>
-                        <q>xo xo GOSSIP GIRL</q>
-                    </article>
+                <article class="post">
+                    <h1>Illegaly Blonde</h1>
+                    <img src="./assets/imgs/Illegaly_Blonde.jpg">
+                    <p>Whoa! Looks like Lily's in some serious trouble with the law. Could mommy van der Woodsen be trading in her exquisite Chanel suits for less than fashionable prison suits? I hope not. Orange really isn't her color...</p>
+                    <q>xo xo GOSSIP GIRL</q>
+                </article>
 
-                    <article class="post">
-                        <h1>Chuck's Duty Free Item</h1>
-                        <img src="./assets/imgs/Chucks_Duty_Free_Item.jpg"> 
-                        <p>Chuck Bass is alive, well and finally coming back to New York City. But it looks like he's not just returning with his luggage. No, he's making his reappearance with a new girl on his arm. So far we don't have too many deets on the mystery lady. Though if you ask me, this belle might be in a bit over her tête.</p>
-                        <q>xo xo GOSSIP GIRL</q>
-                    </article>
-                </section>
+                <article class="post">
+                    <h1>Chuck's Duty Free Item</h1>
+                    <img src="./assets/imgs/Chucks_Duty_Free_Item.jpg"> 
+                    <p>Chuck Bass is alive, well and finally coming back to New York City. But it looks like he's not just returning with his luggage. No, he's making his reappearance with a new girl on his arm. So far we don't have too many deets on the mystery lady. Though if you ask me, this belle might be in a bit over her tête.</p>
+                    <q>xo xo GOSSIP GIRL</q>
+                </article>
+            </section>
 
-                <aside class="sidebar-right">
-                    <nav class="nav-circles">
-                        <a href="./index.html"><img src="./assets/imgs/icon_home.png" alt="Home"><span>home</span></a>
-                        <a href="./about.html"><img src="./assets/imgs/icon_posts.png" alt="About"><span>about</span></a>
-                        <a href="https://byduda.github.io/portfolio/"><img src="./assets/imgs/icon_pics.png" alt="Portfolio"><span>portfolio</span></a>
-                        <a href="https://github.com/byduda"><img src="./assets/imgs/icon_links.jpg" alt="Github"><span>github</span></a>
-                    </nav>
-                    
-                    <div class="widget-map">gossip girl
+            <aside class="sidebar-right">
+                <nav class="nav-circles">
+                    <a href="./index.html"><img src="./assets/imgs/icon_home.png" alt="Home"><span>home</span></a>
+                    <a href="./about.html"><img src="./assets/imgs/icon_posts.png" alt="About"><span>about</span></a>
+                    <a href="https://byduda.github.io/portfolio/"><img src="./assets/imgs/icon_pics.png" alt="Portfolio"><span>portfolio</span></a>
+                    <a href="https://github.com/byduda"><img src="./assets/imgs/icon_links.jpg" alt="Github"><span>github</span></a>
+                </nav>
+                
+                <div class="widget-map">gossip girl
 
-                        <div class="tv-container">
-                            <img class="icon tv" src="./assets/imgs/icon_tv.png" alt="TV Icon">
-                            <span class="live">LIVE</span>
-                        </div>
-
-                        <span class="upper-east-sider">upper east sider</span>
-
-                        <input type="text" class="barra-de-pesquisa" placeholder="" title="Digite sua pesquisa">
-                            <button class="search-button">search</button>
-                        <hr>
-
-                        <div class="map"></div>
-
-                        <input type="text" class="barra-de-pesquisa" style="filter: sepia(100%);" placeholder=" " title="Digite sua pesquisa">
-                            <button class="search-button">search</button>
-                        <hr>
-
-                        <button class="upload-button">gossip upload</button>
-
+                    <div class="tv-container">
+                        <img class="icon tv" src="./assets/imgs/icon_tv.png" alt="TV Icon">
+                        <span class="live">LIVE</span>
                     </div>
-                </aside>
-            </main>
-            <script src="./zoom.js"></script>
+
+                    <span class="upper-east-sider">upper east sider</span>
+
+                    <input type="text" class="barra-de-pesquisa" placeholder="" title="Digite sua pesquisa">
+                        <button class="search-button">search</button>
+                    <hr>
+
+                    <div class="map"></div>
+
+                    <input type="text" class="barra-de-pesquisa" style="filter: sepia(100%);" placeholder=" " title="Digite sua pesquisa">
+                        <button class="search-button">search</button>
+                    <hr>
+
+                    <button class="upload-button">gossip upload</button>
+
+                </div>
+            </aside>
+        </main>
+
+        <script src="./zoom.js"></script>
     </body>
 </html>
